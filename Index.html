@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Phone Camera Test</title>
+</head>
+<body>
+  <h2>Webcam Test</h2>
+  <video id="webcam-video" autoplay playsinline style="width:100%;"></video>
+
+  <button onclick="setupWebcam('user')">Front Camera</button>
+  <button onclick="setupWebcam('environment')">Back Camera</button>
+
+<script>
+let currentStream = null;
+
+async function setupWebcam(facingMode = 'user') {
+    if (currentStream) {
+        currentStream.getTracks().forEach(t => t.stop());
+    }
+
+    const constraints = {
+        video: {
+            width: { ideal: 640 },
+            height: { ideal: 480 },
+            facingMode: facingMode
+        }
+    };
+
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia(constraints);
+        currentStream = stream;
+
+        const videoElement = document.getElementById('webcam-video');
+        videoElement.srcObject = stream;
+        await videoElement.play();
+
+    } catch (err) {
+        console.log(err);
+        alert("Camera access failed. You must use HTTPS.");
+    }
+}
+</script>
+
+</body>
+</html>
